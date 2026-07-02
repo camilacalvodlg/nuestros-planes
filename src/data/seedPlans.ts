@@ -1,0 +1,316 @@
+import type { Plan } from '../types';
+
+type Seed = Omit<Plan, 'id' | 'createdAt' | 'updatedAt' | 'status' | 'favorite'> & {
+  status?: Plan['status'];
+  favorite?: boolean;
+};
+
+const p = (s: Seed): Omit<Plan, 'id' | 'createdAt' | 'updatedAt'> => ({
+  status: 'pendiente',
+  favorite: false,
+  seeded: true,
+  ...s,
+});
+
+export const SEED_PLANS: Omit<Plan, 'id' | 'createdAt' | 'updatedAt'>[] = [
+  p({
+    emoji: '🍣', name: 'Pedir Sushi Pop + ver anime',
+    description: 'Sushi a domicilio, cobijas y un capítulo (o cinco) de nuestro anime.',
+    location: 'En casa', durationMin: 150, cost: 2, energy: 'baja', setting: 'casa', goodForRain: true,
+    categories: ['casa', 'comida', 'anime'], tags: ['sushi', 'anime', 'noche'], moods: ['pereza', 'hambre', 'lluvia', 'romantico'],
+  }),
+  p({
+    emoji: '🍜', name: 'Ramen + película',
+    description: 'Un ramen calientito y una película que llevamos tiempo posponiendo.',
+    location: 'En casa', durationMin: 180, cost: 2, energy: 'baja', setting: 'casa', goodForRain: true,
+    categories: ['casa', 'comida', 'peliculas'], tags: ['ramen', 'película'], moods: ['pereza', 'hambre', 'lluvia'],
+  }),
+  p({
+    emoji: '🍕', name: 'Competencia de pizzas caseras',
+    description: 'Cada uno arma su pizza. Gana la más rica (o la menos quemada).',
+    location: 'En casa', durationMin: 150, cost: 1, energy: 'media', setting: 'casa', goodForRain: true,
+    categories: ['casa', 'comida', 'experiencias'], tags: ['cocinar', 'competencia'], moods: ['divertirnos', 'hambre', 'lluvia'],
+  }),
+  p({
+    emoji: '🍪', name: 'Hornear brownies',
+    description: 'Brownies desde cero. La cocina queda hecha un desastre y vale la pena.',
+    location: 'En casa', durationMin: 120, cost: 1, energy: 'media', setting: 'casa', goodForRain: true,
+    categories: ['casa', 'postres'], tags: ['hornear', 'dulce'], moods: ['pereza', 'lluvia', 'romantico'],
+  }),
+  p({
+    emoji: '🎮', name: 'Jugar PlayStation juntos',
+    description: 'Tarde de PlayStation sin culpa. Snacks obligatorios.',
+    location: 'En casa', durationMin: 180, cost: 1, energy: 'baja', setting: 'casa', goodForRain: true,
+    categories: ['casa', 'videojuegos', 'playstation'], tags: ['playstation'], moods: ['videojuegos', 'pereza', 'lluvia', 'divertirnos'],
+  }),
+  p({
+    emoji: '🎮', name: 'Cooperativo en PlayStation + pedir comida',
+    description: 'Un juego co-op y delivery. Equipo dentro y fuera de la pantalla.',
+    location: 'En casa', durationMin: 240, cost: 2, energy: 'baja', setting: 'casa', goodForRain: true,
+    categories: ['casa', 'videojuegos', 'playstation', 'comida'], tags: ['co-op', 'delivery'], moods: ['videojuegos', 'hambre', 'lluvia'],
+  }),
+  p({
+    emoji: '🏆', name: 'Quien pierda compra el postre',
+    description: 'Competencia 1v1 en el videojuego que elijamos. El perdedor paga el postre.',
+    location: 'En casa', durationMin: 120, cost: 1, energy: 'media', setting: 'casa', goodForRain: true,
+    categories: ['casa', 'videojuegos', 'postres'], tags: ['competencia', 'apuesta'], moods: ['videojuegos', 'divertirnos'],
+  }),
+  p({
+    emoji: '🏀', name: 'Jugar básquet + smoothies',
+    description: 'Unos tiros a la canasta y smoothies para recuperar energías.',
+    location: 'Parque Omar', durationMin: 120, cost: 1, energy: 'alta', setting: 'exterior', goodForRain: false,
+    categories: ['deporte', 'baratos'], tags: ['básquet', 'smoothie'], moods: ['movernos', 'buenclima', 'divertirnos'],
+  }),
+  p({
+    emoji: '🏀', name: 'Clase de básquet + helado',
+    description: 'Sesión de enseñanza de básquet. El profe invita el helado.',
+    location: 'Parque Omar', durationMin: 120, cost: 1, energy: 'alta', setting: 'exterior', goodForRain: false,
+    categories: ['deporte', 'postres'], tags: ['básquet', 'helado'], moods: ['movernos', 'buenclima', 'romantico'],
+  }),
+  p({
+    emoji: '🎳', name: 'Bolos + hamburguesa',
+    description: 'Un plan clásico que nunca falla.',
+    location: 'Multiplaza', durationMin: 150, cost: 2, energy: 'media', setting: 'exterior', goodForRain: true,
+    categories: ['experiencias', 'comida', 'noche'], tags: ['bolos', 'hamburguesa'], moods: ['divertirnos', 'lluvia', 'hambre'],
+  }),
+  p({
+    emoji: '⛳', name: 'Minigolf + café',
+    description: 'Minigolf con apuestas simbólicas y café después para analizar la derrota.',
+    location: 'Ciudad de Panamá', durationMin: 150, cost: 2, energy: 'media', setting: 'exterior', goodForRain: false,
+    categories: ['experiencias', 'cafe'], tags: ['minigolf', 'café'], moods: ['divertirnos', 'buenclima'],
+  }),
+  p({
+    emoji: '🎬', name: 'Cine + postre',
+    description: 'Película en pantalla grande y algo dulce saliendo.',
+    location: 'Altaplaza', durationMin: 180, cost: 2, energy: 'baja', setting: 'exterior', goodForRain: true,
+    categories: ['peliculas', 'postres', 'noche'], tags: ['cine', 'postre'], moods: ['romantico', 'lluvia', 'pereza'],
+  }),
+  p({
+    emoji: '📚', name: 'Librería + café',
+    description: 'Perdernos entre libros y elegir uno para el otro. Café incluido.',
+    location: 'Ciudad de Panamá', durationMin: 120, cost: 1, energy: 'baja', setting: 'exterior', goodForRain: true,
+    categories: ['cafe', 'experiencias', 'baratos'], tags: ['libros', 'café'], moods: ['romantico', 'lluvia', 'pereza'],
+  }),
+  p({
+    emoji: '🍨', name: 'Casco + helado',
+    description: 'Caminar por el Casco Antiguo con un helado en la mano.',
+    location: 'Casco Antiguo', durationMin: 150, cost: 1, energy: 'media', setting: 'exterior', goodForRain: false,
+    categories: ['postres', 'experiencias', 'baratos'], tags: ['casco', 'helado', 'caminar'], moods: ['romantico', 'buenclima'],
+  }),
+  p({
+    emoji: '🌇', name: 'Casco al atardecer',
+    description: 'Llegar antes de que baje el sol y ver el cielo cambiar de color desde un rooftop.',
+    location: 'Casco Antiguo', durationMin: 180, cost: 2, energy: 'media', setting: 'exterior', goodForRain: false,
+    categories: ['experiencias', 'noche'], tags: ['atardecer', 'rooftop'], moods: ['romantico', 'buenclima'],
+  }),
+  p({
+    emoji: '🌅', name: 'Amador al atardecer',
+    description: 'Caminar el Causeway de Amador mientras atardece sobre la bahía.',
+    location: 'Calzada de Amador', durationMin: 150, cost: 1, energy: 'media', setting: 'exterior', goodForRain: false,
+    categories: ['naturaleza', 'baratos'], tags: ['atardecer', 'caminar'], moods: ['romantico', 'buenclima', 'naturaleza'],
+  }),
+  p({
+    emoji: '🚲', name: 'Bicicleta en la Cinta Costera',
+    description: 'Alquilar bicis y recorrer la Cinta con brisa de mar.',
+    location: 'Cinta Costera', durationMin: 120, cost: 1, energy: 'alta', setting: 'exterior', goodForRain: false,
+    categories: ['deporte', 'naturaleza', 'baratos'], tags: ['bicicleta', 'mar'], moods: ['movernos', 'buenclima', 'naturaleza'],
+  }),
+  p({
+    emoji: '🌴', name: 'Escapada a Taboga',
+    description: 'Ferry en la mañana, playa todo el día, regreso con sal en el pelo.',
+    location: 'Isla Taboga', durationMin: 480, cost: 2, energy: 'media', setting: 'exterior', goodForRain: false,
+    categories: ['escapadas', 'naturaleza'], tags: ['isla', 'playa', 'ferry'], moods: ['naturaleza', 'buenclima', 'romantico'],
+  }),
+  p({
+    emoji: '🌊', name: 'Playa + picnic',
+    description: 'Armar una canasta, elegir una playa y no mirar el reloj.',
+    location: 'Playa Bonita', durationMin: 360, cost: 2, energy: 'media', setting: 'exterior', goodForRain: false,
+    categories: ['naturaleza', 'escapadas', 'comida'], tags: ['playa', 'picnic'], moods: ['naturaleza', 'buenclima', 'romantico'],
+  }),
+  p({
+    emoji: '🥾', name: 'Senderismo',
+    description: 'Un sendero nuevo, buenos tenis y fotos en el mirador.',
+    location: 'Parque Metropolitano', durationMin: 180, cost: 1, energy: 'alta', setting: 'exterior', goodForRain: false,
+    categories: ['naturaleza', 'deporte', 'baratos'], tags: ['sendero', 'mirador'], moods: ['naturaleza', 'movernos', 'buenclima'],
+  }),
+  p({
+    emoji: '🛶', name: 'Kayak',
+    description: 'Remar juntos (y discutir amistosamente quién rema mal).',
+    location: 'Gamboa', durationMin: 240, cost: 3, energy: 'alta', setting: 'exterior', goodForRain: false,
+    categories: ['naturaleza', 'deporte', 'experiencias', 'premium'], tags: ['kayak', 'agua'], moods: ['naturaleza', 'movernos', 'buenclima'],
+  }),
+  p({
+    emoji: '🎨', name: 'Museo + café',
+    description: 'Una exposición nueva y un café para comentar lo que vimos.',
+    location: 'Museo del Canal', durationMin: 180, cost: 2, energy: 'baja', setting: 'exterior', goodForRain: true,
+    categories: ['experiencias', 'cafe', 'nuevos'], tags: ['museo', 'arte'], moods: ['lluvia', 'romantico'],
+  }),
+  p({
+    emoji: '🛍️', name: 'Súper gourmet + cocinar juntos',
+    description: 'Ir a Foodie u Orgánica, comprar ingredientes bonitos y cocinar algo nuevo.',
+    location: 'Foodie Mkt', durationMin: 240, cost: 2, energy: 'media', setting: 'mixto', goodForRain: true,
+    categories: ['comida', 'casa', 'experiencias'], tags: ['mercado', 'cocinar'], moods: ['hambre', 'romantico', 'lluvia'],
+  }),
+  p({
+    emoji: '🍣', name: 'Probar un restaurante nuevo',
+    description: 'Elegir un lugar donde nunca hemos ido y pedir algo que no sabemos pronunciar.',
+    location: 'Por descubrir', durationMin: 150, cost: 3, energy: 'baja', setting: 'exterior', goodForRain: true,
+    categories: ['restaurantes', 'nuevos', 'premium'], tags: ['restaurante', 'nuevo'], moods: ['hambre', 'romantico'],
+  }),
+  p({
+    emoji: '☕', name: 'Descubrir una cafetería nueva',
+    description: 'Una cafetería que no conocemos. Pedimos distinto y compartimos.',
+    location: 'Por descubrir', durationMin: 90, cost: 1, energy: 'baja', setting: 'exterior', goodForRain: true,
+    categories: ['cafe', 'nuevos', 'rapidos', 'baratos'], tags: ['café', 'nuevo'], moods: ['pereza', 'lluvia', 'romantico'],
+  }),
+  p({
+    emoji: '🎮', name: 'Maratón de videojuegos',
+    description: 'Día completo de videojuegos con pausas solo para comer.',
+    location: 'En casa', durationMin: 420, cost: 1, energy: 'baja', setting: 'casa', goodForRain: true,
+    categories: ['casa', 'videojuegos'], tags: ['maratón'], moods: ['videojuegos', 'lluvia', 'pereza'],
+  }),
+  p({
+    emoji: '🎲', name: 'Juegos de mesa',
+    description: 'Torneo de juegos de mesa. Se vale ser competitivo, no rencoroso.',
+    location: 'En casa', durationMin: 180, cost: 1, energy: 'media', setting: 'casa', goodForRain: true,
+    categories: ['casa', 'experiencias', 'baratos'], tags: ['juegos de mesa'], moods: ['divertirnos', 'lluvia'],
+  }),
+  p({
+    emoji: '🧩', name: 'Rompecabezas gigante',
+    description: 'Mil piezas, música de fondo y cero prisa.',
+    location: 'En casa', durationMin: 300, cost: 1, energy: 'baja', setting: 'casa', goodForRain: true,
+    categories: ['casa', 'baratos'], tags: ['rompecabezas'], moods: ['pereza', 'lluvia', 'romantico'],
+  }),
+  p({
+    emoji: '🎥', name: 'Maratón Studio Ghibli',
+    description: 'Totoro, Chihiro y compañía. Palomitas obligatorias.',
+    location: 'En casa', durationMin: 360, cost: 1, energy: 'baja', setting: 'casa', goodForRain: true,
+    categories: ['casa', 'peliculas', 'anime'], tags: ['ghibli', 'maratón'], moods: ['pereza', 'lluvia', 'romantico'],
+  }),
+  p({
+    emoji: '🍿', name: 'Partido importante + comida temática',
+    description: 'Ver el partido con comida del país que juega. Camiseta opcional.',
+    location: 'En casa', durationMin: 180, cost: 2, energy: 'media', setting: 'casa', goodForRain: true,
+    categories: ['casa', 'comida', 'experiencias'], tags: ['fútbol', 'temático'], moods: ['divertirnos', 'hambre'],
+  }),
+  p({
+    emoji: '🚗', name: 'Ruta en carro sin destino',
+    description: 'Playlist lista, tanque lleno y a ver a dónde llegamos.',
+    location: 'Carretera', durationMin: 240, cost: 1, energy: 'baja', setting: 'exterior', goodForRain: true,
+    categories: ['experiencias', 'escapadas'], tags: ['manejar', 'playlist'], moods: ['manejar', 'romantico', 'divertirnos'],
+  }),
+  p({
+    emoji: '🌄', name: 'Escapada a El Valle de Antón',
+    description: 'Mercado, clima fresco y desayuno de montaña.',
+    location: 'El Valle de Antón', durationMin: 600, cost: 2, energy: 'media', setting: 'exterior', goodForRain: false,
+    categories: ['escapadas', 'naturaleza'], tags: ['montaña', 'mercado'], moods: ['naturaleza', 'manejar', 'buenclima'],
+  }),
+  p({
+    emoji: '🥞', name: 'Brunch de fin de semana',
+    description: 'Levantarnos tarde y brunch largo con mimosas o café.',
+    location: 'San Francisco', durationMin: 120, cost: 2, energy: 'baja', setting: 'exterior', goodForRain: true,
+    categories: ['comida', 'restaurantes'], tags: ['brunch'], moods: ['pereza', 'hambre', 'romantico'],
+  }),
+  p({
+    emoji: '🕹️', name: 'Arcade + bubble tea',
+    description: 'Fichas, máquinas retro y bubble tea de sabores raros.',
+    location: 'Albrook Mall', durationMin: 150, cost: 2, energy: 'media', setting: 'exterior', goodForRain: true,
+    categories: ['videojuegos', 'experiencias', 'postres'], tags: ['arcade', 'bubble tea'], moods: ['divertirnos', 'videojuegos', 'lluvia'],
+  }),
+  p({
+    emoji: '🌮', name: 'Tour de tacos',
+    description: 'Tres taquerías distintas en una noche. Calificamos cada una.',
+    location: 'Ciudad de Panamá', durationMin: 180, cost: 2, energy: 'media', setting: 'exterior', goodForRain: true,
+    categories: ['comida', 'restaurantes', 'noche', 'experiencias'], tags: ['tacos', 'tour'], moods: ['hambre', 'divertirnos'],
+  }),
+  p({
+    emoji: '🍦', name: 'Heladería nueva + caminar',
+    description: 'Probar una heladería que no conocemos y caminar sin rumbo.',
+    location: 'Por descubrir', durationMin: 90, cost: 1, energy: 'baja', setting: 'exterior', goodForRain: false,
+    categories: ['postres', 'nuevos', 'rapidos', 'baratos'], tags: ['helado', 'caminar'], moods: ['buenclima', 'romantico', 'pereza'],
+  }),
+  p({
+    emoji: '🧺', name: 'Picnic en el Parque Omar',
+    description: 'Manta, snacks y un buen rato de no hacer nada juntos.',
+    location: 'Parque Omar', durationMin: 180, cost: 1, energy: 'baja', setting: 'exterior', goodForRain: false,
+    categories: ['naturaleza', 'baratos', 'comida'], tags: ['picnic', 'parque'], moods: ['buenclima', 'naturaleza', 'romantico'],
+  }),
+  p({
+    emoji: '🎤', name: 'Noche de karaoke',
+    description: 'Cantar horrible con confianza. Puntos extra por coreografía.',
+    location: 'En casa', durationMin: 150, cost: 1, energy: 'alta', setting: 'casa', goodForRain: true,
+    categories: ['casa', 'experiencias', 'noche'], tags: ['karaoke', 'música'], moods: ['divertirnos', 'lluvia'],
+  }),
+  p({
+    emoji: '🍝', name: 'Noche italiana en casa',
+    description: 'Pasta desde cero, velas y playlist italiana.',
+    location: 'En casa', durationMin: 180, cost: 2, energy: 'media', setting: 'casa', goodForRain: true,
+    categories: ['casa', 'comida', 'noche'], tags: ['pasta', 'velas'], moods: ['romantico', 'hambre', 'lluvia'],
+  }),
+  p({
+    emoji: '🔭', name: 'Ver estrellas fuera de la ciudad',
+    description: 'Manejar lejos de las luces, manta en el capó y cielo despejado.',
+    location: 'Afueras de la ciudad', durationMin: 240, cost: 1, energy: 'baja', setting: 'exterior', goodForRain: false,
+    categories: ['naturaleza', 'noche', 'experiencias'], tags: ['estrellas', 'manejar'], moods: ['romantico', 'manejar', 'naturaleza'],
+  }),
+  p({
+    emoji: '🏝️', name: 'Día en Isla Contadora',
+    description: 'Ferry a Las Perlas, playas blancas y snorkel.',
+    location: 'Archipiélago de Las Perlas', durationMin: 600, cost: 3, energy: 'media', setting: 'exterior', goodForRain: false,
+    categories: ['escapadas', 'naturaleza', 'premium'], tags: ['isla', 'snorkel'], moods: ['naturaleza', 'buenclima'],
+  }),
+  p({
+    emoji: '🧋', name: 'Ruta de cafeterías en San Francisco',
+    description: 'Dos o tres cafés nuevos en una sola tarde. Rankearlos es obligatorio.',
+    location: 'San Francisco', durationMin: 180, cost: 2, energy: 'media', setting: 'exterior', goodForRain: true,
+    categories: ['cafe', 'nuevos', 'experiencias'], tags: ['café', 'tour'], moods: ['lluvia', 'romantico', 'pereza'],
+  }),
+  p({
+    emoji: '🎡', name: 'Feria o evento del fin de semana',
+    description: 'Buscar qué feria, mercado o evento hay este finde e ir sin plan.',
+    location: 'Por descubrir', durationMin: 240, cost: 2, energy: 'media', setting: 'exterior', goodForRain: false,
+    categories: ['experiencias', 'nuevos'], tags: ['feria', 'evento'], moods: ['divertirnos', 'buenclima'],
+  }),
+  p({
+    emoji: '💆', name: 'Día de spa en casa',
+    description: 'Mascarillas, música tranquila y cero pendientes.',
+    location: 'En casa', durationMin: 180, cost: 1, energy: 'baja', setting: 'casa', goodForRain: true,
+    categories: ['casa', 'experiencias', 'baratos'], tags: ['spa', 'relax'], moods: ['pereza', 'romantico', 'lluvia'],
+  }),
+  p({
+    emoji: '📸', name: 'Sesión de fotos por el Casco',
+    description: 'Salir a tomarnos fotos bonitas por las calles del Casco.',
+    location: 'Casco Antiguo', durationMin: 150, cost: 1, energy: 'media', setting: 'exterior', goodForRain: false,
+    categories: ['experiencias', 'baratos'], tags: ['fotos', 'casco'], moods: ['buenclima', 'romantico', 'divertirnos'],
+  }),
+  p({
+    emoji: '🍫', name: 'Fondue de chocolate',
+    description: 'Chocolate derretido, frutas y lo que se deje mojar.',
+    location: 'En casa', durationMin: 90, cost: 1, energy: 'baja', setting: 'casa', goodForRain: true,
+    categories: ['casa', 'postres', 'rapidos'], tags: ['chocolate', 'dulce'], moods: ['romantico', 'pereza', 'lluvia'],
+  }),
+  p({
+    emoji: '🏓', name: 'Pádel + brunch',
+    description: 'Partido de pádel temprano y brunch bien ganado.',
+    location: 'Ciudad de Panamá', durationMin: 240, cost: 3, energy: 'alta', setting: 'exterior', goodForRain: false,
+    categories: ['deporte', 'comida', 'premium'], tags: ['pádel', 'brunch'], moods: ['movernos', 'buenclima'],
+  }),
+  p({
+    emoji: '🎭', name: 'Teatro o show en vivo',
+    description: 'Ver qué hay en cartelera y vestirnos un poquito mejor de lo normal.',
+    location: 'Teatro Nacional', durationMin: 210, cost: 3, energy: 'baja', setting: 'exterior', goodForRain: true,
+    categories: ['experiencias', 'noche', 'premium'], tags: ['teatro', 'show'], moods: ['romantico', 'lluvia'],
+  }),
+  p({
+    emoji: '🥟', name: 'Cena en el Barrio Chino',
+    description: 'Dim sum y té en el Barrio Chino. Pedir de más es parte del plan.',
+    location: 'Barrio Chino, El Dorado', durationMin: 150, cost: 2, energy: 'baja', setting: 'exterior', goodForRain: true,
+    categories: ['comida', 'restaurantes', 'nuevos'], tags: ['dim sum', 'chino'], moods: ['hambre', 'divertirnos'],
+  }),
+  p({
+    emoji: '🌉', name: 'Mirador del Puente de las Américas',
+    description: 'Ver los barcos entrar al Canal al atardecer.',
+    location: 'Cerro Ancón', durationMin: 120, cost: 1, energy: 'media', setting: 'exterior', goodForRain: false,
+    categories: ['naturaleza', 'baratos'], tags: ['mirador', 'canal'], moods: ['naturaleza', 'manejar', 'romantico'],
+  }),
+];
